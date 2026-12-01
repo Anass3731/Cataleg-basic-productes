@@ -6,11 +6,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [ RouterLink, RouterLinkActive],
   template: `
     <header>
-      <nav>
-        <a routerLink="/" routerLinkActive="activo"
+      <nav class="nav nav-pills flex-column flex-sm-row">
+        <a class="flex-sm-fill text-sm-center nav-link active" aria-current="page"  routerLink="/" routerLinkActive="activo"
            [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
-        <a routerLink="/nosaltres" routerLinkActive="activo">Nosotros</a>
-        <a routerLink="/llistaProductes" routerLinkActive="activo">Llista Productos</a>
+        <a class="flex-sm-fill text-sm-center nav-link" routerLink="/nosaltres" routerLinkActive="activo">Nosotros</a>
+        <a class="flex-sm-fill text-sm-center nav-link" routerLink="/llistaProductes" routerLinkActive="activo">Llista Productos</a>
       </nav>
     </header>
  
