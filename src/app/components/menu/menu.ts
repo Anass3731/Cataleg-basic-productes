@@ -1,19 +1,33 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
- 
+
 @Component({
   selector: 'app-menu',
-  imports: [ RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive],
   template: `
-    <header>
-      <nav class="nav nav-pills flex-column flex-sm-row">
-        <a class="flex-sm-fill text-sm-center nav-link active" aria-current="page"  routerLink="/" routerLinkActive="activo"
-           [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
-        <a class="flex-sm-fill text-sm-center nav-link" routerLink="/nosaltres" routerLinkActive="activo">Nosotros</a>
-        <a class="flex-sm-fill text-sm-center nav-link" routerLink="/llistaProductes" routerLinkActive="activo">Llista Productos</a>
-      </nav>
-    </header>
- 
+    <nav class="navbar navbar-expand navbar-light bg-light border-bottom px-3">
+      <div class="navbar-nav gap-2">
+        <a
+          class="nav-link"
+          routerLink="/"
+          routerLinkActive="activo active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Inicio</a
+        >
+        <a
+          class="nav-link"
+          routerLink="/nosaltres"
+          routerLinkActive="activo active"
+          >Nosotros</a
+        >
+        <a
+          class="nav-link"
+          routerLink="/llistaProductes"
+          routerLinkActive="activo active"
+          >Llista Productos</a
+        >
+      </div>
+    </nav>
   `,
 })
 export class Menu {}

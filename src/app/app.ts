@@ -6,9 +6,9 @@ import { Menu } from './components/menu/menu';
   selector: 'app-root',
   imports: [RouterOutlet, Menu],
   template: `
-    <h1>Botiga tecnològica</h1>
     <app-menu />
-    <main>
+    <main class="container my-4">
+      <h1 class="mb-4">Botiga tecnològica</h1>
       <router-outlet />
     </main>
   `,

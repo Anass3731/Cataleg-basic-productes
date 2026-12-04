@@ -1,0 +1,11 @@
+<h2>Hola producto</h2>
+
+<p><strong>ID-></strong> {{producteTrobat.id}}</p>
+<p><strong>Nombre-></strong> {{producteTrobat.nom}}</p>
+<p><strong>Precio-></strong> {{producteTrobat.preu}}e</p>
+
+ @if (producteTrobat.disponible) {
+            <span class="badge bg-success">En estoc</span>
+          } @else {
+            <span class="badge bg-danger">No disponible</span>
+          }

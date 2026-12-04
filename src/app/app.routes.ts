@@ -3,7 +3,7 @@ import { Inicio } from './components/inicio/inicio';
 import { LlistaProductes } from './components/llistaProductes/llistaProductes';
 import { Pagina404 } from './components/pagina404/pagina404';
 import { Nosaltres } from './components/nosaltres/nosaltres';
-import { Producte } from './producte/producte';
+import { Producte } from './components/producte/producte';
 
 
 export const routes: Routes = [

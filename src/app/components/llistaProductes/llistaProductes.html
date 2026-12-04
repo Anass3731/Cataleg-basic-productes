@@ -1,23 +1,28 @@
-<h1>LISTA DE PRODUCTOS</h1>
-<table class="table table-bordered border-primary">
-   <thead>
+<h2 class="mb-3">LISTA DE PRODUCTOS</h2>
+
+<table class="table table-bordered table-hover border-primary align-middle">
+  <thead>
     <tr>
       <th>Id</th>
       <th>Nom</th>
       <th>Preu</th>
       <th>Disponibilitat</th>
     </tr>
-  </thead> 
-@for(producte of productes; track producte){
-
-<tr routerLink="/producte/{{producte.id}}"> 
-    <td>{{producte.id}}</td>
-    <td>{{producte.nom}}</td>
-    <td>{{producte.preu}}</td>
-    @if (producte.disponible) {
-        <td>En estoc</td>
-    } @else {<td>No disponible</td>}
-    
-</tr>
-}
+  </thead>
+  <tbody>
+    @for (producte of productes; track producte.id) {
+      <tr [routerLink]="['/producte', producte.id]" style="cursor: pointer">
+        <td>{{ producte.id }}</td>
+        <td>{{ producte.nom }}</td>
+        <td>{{ producte.preu }}€</td>
+        <td>
+          @if (producte.disponible) {
+            <span class="badge bg-success">En estoc</span>
+          } @else {
+            <span class="badge bg-danger">No disponible</span>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
 </table>

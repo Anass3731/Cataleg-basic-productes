@@ -1,15 +1,11 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Injectable } from '@angular/core';
 
-@Component({
-  selector: 'app-producte',
-  imports: [],
-  templateUrl: './producte.html',
-  styleUrl: './producte.css',
+@Injectable({
+  providedIn: 'root',
 })
-export class Producte {
-  //atributos
-      productes = [
+
+export class Catalegservice {
+         productes = [
   { id: 1, nom: "Minecraft", preu: 29.99, disponible: true },
   { id: 2, nom: "GTA V", preu: 19.99, disponible: true },
   { id: 3, nom: "FIFA 25", preu: 59.99, disponible: false },
@@ -43,20 +39,16 @@ export class Producte {
 ];
 
 
-  id: number = 0;
-  tabla: string = '';
+getCataleg(){
+  return this.productes;
+}
 
-  constructor(private activatedRoute: ActivatedRoute) {
-    // <-- injectem aquest paràmetre
-    // esperem que ens passin el paràmetre, això ho fem amb el subscribe
-    this.activatedRoute.paramMap.subscribe((parametros: ParamMap) => {
-      // recollim el paràmetre gràcies a parametro.get. Afegim un signe ! per assegurar a parseInt() que no serà un null o ni undefined
-      this.id = parseInt(parametros.get('id')!); // recollim el número que fa de paràmetre
-      console.log("id del producto: "+ this.id);
-      const producteId = this.productes.find((producte) => producte.id === this.id);
-      console.log(producteId);
-    });
-    
-  }
-  
+getProducteById(id: number){
+  return this.productes.find(p => p.id === id);
+}
+
+
+
+
+
 }
