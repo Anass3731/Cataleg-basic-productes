@@ -1,0 +1,23 @@
+<div>
+  <form [formGroup]="formLogin" (ngSubmit)="validateForm()">
+    <label for="nomUsuari">Nom d'usuari: </label>
+    <input id="nomUsuari" type="text" formControlName="nomUsuari">
+    @if (formLogin.get('nomUsuari')?.invalid && formLogin.get('nomUsuari')?.touched) {
+      @if (formLogin.get('nomUsuari')?.errors?.['required']) {
+        <span style="color:red">El nom d'usuari és obligatori</span>
+      }
+    }
+    <br>
+
+    <label for="contrasenya">Contrasenya: </label>
+    <input id="contrasenya" type="password" formControlName="contrasenya">
+    @if (formLogin.get('contrasenya')?.invalid && formLogin.get('contrasenya')?.touched) {
+      @if (formLogin.get('contrasenya')?.errors?.['required']) {
+        <span style="color:red">La contrasenya és obligatòria</span>
+      }
+    }
+    <br>
+
+    <button type="submit">Entrar</button>
+  </form>
+</div>

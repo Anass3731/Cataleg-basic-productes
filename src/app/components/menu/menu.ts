@@ -32,6 +32,19 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           routerLinkActive="activo active"
           >Formulari de prova</a
         >
+        <a
+          class="nav-link"
+          routerLink="/login"
+          routerLinkActive="activo active"
+          >Login</a
+        >
+
+        <a
+          class="nav-link"
+          routerLink="/registre"
+          routerLinkActive="activo active"
+          >Registre</a
+        >
       </div>
     </nav>
   `,

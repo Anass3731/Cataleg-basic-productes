@@ -1,0 +1,93 @@
+<div>
+  <form [formGroup]="formRegistre" (ngSubmit)="validateForm()">
+    <label for="nomUsuari">Nom d'usuari: </label>
+    <input id="nomUsuari" type="text" formControlName="nomUsuari">
+    @if (formRegistre.get('nomUsuari')?.invalid && formRegistre.get('nomUsuari')?.touched) {
+      @if (formRegistre.get('nomUsuari')?.errors?.['required']) {
+        <span style="color:red">El nom d'usuari és obligatori</span>
+      }
+      @if (formRegistre.get('nomUsuari')?.errors?.['minlength']) {
+        <span style="color:red">Mínim 4 caràcters</span>
+      }
+      @if (formRegistre.get('nomUsuari')?.errors?.['maxlength']) {
+        <span style="color:red">Màxim 20 caràcters</span>
+      }
+      @if (formRegistre.get('nomUsuari')?.errors?.['pattern']) {
+        <span style="color:red">El nom d'usuari no té el format adequat</span>
+      }
+    }
+    <br>
+
+    <label for="contrasenya">Contrasenya: </label>
+    <input id="contrasenya" type="password" formControlName="contrasenya">
+    @if (formRegistre.get('contrasenya')?.invalid && formRegistre.get('contrasenya')?.touched) {
+      @if (formRegistre.get('contrasenya')?.errors?.['required']) {
+        <span style="color:red">La contrasenya és obligatòria</span>
+      }
+      @if (formRegistre.get('contrasenya')?.errors?.['minlength']) {
+        <span style="color:red">Mínim 6 caràcters</span>
+      }
+      @if (formRegistre.get('contrasenya')?.errors?.['maxlength']) {
+        <span style="color:red">Màxim 30 caràcters</span>
+      }
+      @if (formRegistre.get('contrasenya')?.errors?.['pattern']) {
+        <span style="color:red">Ha de tenir lletres i números</span>
+      }
+    }
+    <br>
+
+    <label for="repetirContrasenya">Repetir contrasenya: </label>
+    <input id="repetirContrasenya" type="password" formControlName="repetirContrasenya">
+    @if (formRegistre.get('repetirContrasenya')?.touched) {
+      @if (formRegistre.get('repetirContrasenya')?.errors?.['required']) {
+        <span style="color:red">Cal repetir la contrasenya</span>
+      } @else if (!contrasenyesIguals()) {
+        <span style="color:red">Les contrasenyes no coincideixen</span>
+      }
+    }
+    <br>
+
+    <label for="email">Email: </label>
+    <input id="email" type="text" formControlName="email">
+    @if (formRegistre.get('email')?.invalid && formRegistre.get('email')?.touched) {
+      @if (formRegistre.get('email')?.errors?.['required']) {
+        <span style="color:red">L'email és obligatori</span>
+      }
+      @if (formRegistre.get('email')?.errors?.['pattern']) {
+        <span style="color:red">L'email no té el format adequat</span>
+      }
+    }
+    <br>
+
+    <label for="dni">DNI: </label>
+    <input id="dni" type="text" formControlName="dni">
+    @if (formRegistre.get('dni')?.invalid && formRegistre.get('dni')?.touched) {
+      @if (formRegistre.get('dni')?.errors?.['required']) {
+        <span style="color:red">El DNI és obligatori</span>
+      }
+      @if (formRegistre.get('dni')?.errors?.['minlength'] || formRegistre.get('dni')?.errors?.['maxlength']) {
+        <span style="color:red">El DNI ha de tenir 9 caràcters</span>
+      }
+      @if (formRegistre.get('dni')?.errors?.['pattern']) {
+        <span style="color:red">El DNI no té el format adequat (8 números i 1 lletra)</span>
+      }
+    }
+    <br>
+
+    <label for="dataNaixement">Data de naixement: </label>
+    <input id="dataNaixement" type="date" formControlName="dataNaixement">
+    @if (formRegistre.get('dataNaixement')?.invalid && formRegistre.get('dataNaixement')?.touched) {
+      @if (formRegistre.get('dataNaixement')?.errors?.['required']) {
+        <span style="color:red">La data és obligatòria</span>
+      }
+      @if (formRegistre.get('dataNaixement')?.errors?.['pattern']) {
+        <span style="color:red">La data no té el format adequat</span>
+      }
+    }
+    <br>
+
+    <button type="submit">Registrar-se</button>
+  </form>
+
+  <div>{{ resultat }}</div>
+</div>
