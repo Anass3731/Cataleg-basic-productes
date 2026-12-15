@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-registre',
@@ -37,6 +37,7 @@ export class Registre {
     dataNaixement: new FormControl('', [
       Validators.required,
       Validators.pattern(/^((\d{4})-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-9]|3[01]))$/),
+      this.validateDate()
     ]),
   });
 
@@ -45,6 +46,36 @@ export class Registre {
     const repass = this.formRegistre.get('repetirContrasenya')?.value;
     return pass === repass;
   }
+
+  validateDate() : ValidatorFn {
+
+    return (control: AbstractControl): ValidationErrors | null => {
+
+    let fecha = new Date(control.value);
+
+    if(fecha  > new Date()){
+        return { dataInvalida: true };
+    }
+    
+    if(fecha.getFullYear()<1900){
+        return { dataInvalida: true };
+    }
+      
+
+
+
+      return null;
+
+      
+    }
+
+  }
+
+
+
+
+
+
 
   validateForm() {
     this.formRegistre.markAllAsTouched();

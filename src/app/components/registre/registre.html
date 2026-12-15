@@ -83,10 +83,13 @@
       @if (formRegistre.get('dataNaixement')?.errors?.['pattern']) {
         <span style="color:red">La data no té el format adequat</span>
       }
+      @if (formRegistre.get('dataNaixement')?.errors?.['dataInvalida']) {
+        <span style="color:red">La data no és correca</span>
+      }
     }
     <br>
 
-    <button type="submit">Registrar-se</button>
+    <button type="submit" [disabled]="formRegistre.invalid">Registrar-se</button>
   </form>
 
   <div>{{ resultat }}</div>
